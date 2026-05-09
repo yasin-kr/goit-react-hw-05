@@ -1,0 +1,138 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 18px;
+  padding: 20px 24px;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgb(244 184 74 / 10%), transparent 38%),
+    var(--color-surface);
+  box-shadow:
+    0 14px 28px rgb(0 0 0 / 28%),
+    inset 0 1px 0 rgb(255 255 255 / 8%);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgb(244 184 74 / 14%) 48%,
+    transparent 100%
+  );
+  transform: translateX(-65%);
+  transition:
+    opacity 180ms ease,
+    transform 360ms ease;
+  pointer-events: none;
+}
+
+.item:hover {
+  border-color: var(--color-accent);
+  box-shadow:
+    0 20px 38px rgb(0 0 0 / 36%),
+    0 0 0 1px rgb(244 184 74 / 14%);
+  transform: translateY(-4px);
+}
+
+.item:hover::before {
+  opacity: 1;
+  transform: translateX(65%);
+}
+
+.photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  filter: saturate(0.95) contrast(1.04);
+  transition:
+    filter 180ms ease,
+    transform 180ms ease;
+}
+
+.item:hover .photo {
+  filter: saturate(1.08) contrast(1.08);
+  transform: scale(1.015);
+}
+
+.placeholder {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(244 184 74 / 24%);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  color: rgb(244 184 74 / 65%);
+  font-size: 34px;
+  font-weight: 800;
+  background:
+    radial-gradient(circle at 50% 34%, rgb(244 184 74 / 14%), transparent 38%),
+    rgb(255 247 230 / 5%);
+}
+
+.name {
+  position: relative;
+  z-index: 1;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.character {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.empty {
+  margin: 20px 24px;
+  padding: 14px 16px;
+  border: 1px solid rgb(244 184 74 / 18%);
+  border-radius: 8px;
+  color: var(--color-muted);
+  background-color: rgb(255 247 230 / 5%);
+}
+
+@media (max-width: 640px) {
+  .list {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 14px;
+    padding: 18px 0;
+  }
+
+  .item {
+    padding: 10px;
+  }
+
+  .empty {
+    margin: 18px 0;
+  }
+}
